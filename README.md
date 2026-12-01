@@ -101,5 +101,5 @@ makefile that automatically downloads all the dependencies
 
 [1]: https://github.com/eclipse/omr/tree/master/doc/compiler/il
 [2]: https://github.com/shingarov/Pharo-ArchC
-[3]: https://swing.fit.cvut.cz/projects/stx-jv
+[3]: https://jan.vrany.io/stx
 [4]: https://github.com/shingarov/MachineArithmetic/
