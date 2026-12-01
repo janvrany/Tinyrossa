@@ -47,6 +47,17 @@ For more examples, see class [TRCompilationExamples](src/Tinyrossa/TRCompilation
 
 ## How to load
 
+### ...into Pharo, the easy way
+
+The easiest way to try out Tinyrossa is to use provided
+makefile that automatically downloads all the dependencies
+(including Pharo) and builds an image with everything loaded:
+
+    git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
+    cd Tinyrossa/pharo
+    make
+    make run
+
 ### ...into Smalltalk/X
 
 #### The easy way
@@ -56,8 +67,8 @@ makefile that automatically downloads all the dependencies
 (including Smalltalk/X) and loads them into running environment:
 
     git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
-    cd Tinyrossa
-    make -C stx run
+    cd Tinyrossa/stx
+    make run
 
 #### The hard(er) way
 
@@ -85,19 +96,6 @@ makefile that automatically downloads all the dependencies
     "/ Load Tinyrossa
     Smalltalk loadPackage: 'BaselineOfTinyrossa'.
     ```
-
-### ...into Pharo
-
-#### The easy way
-
-The easiest way to try out Tinyrossa is to use provided
-makefile that automatically downloads all the dependencies
-(including Pharo) and builds an image with everything loaded:
-
-    git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
-    cd Tinyrossa/pharo
-    make
-    
 
 [1]: https://github.com/eclipse/omr/tree/master/doc/compiler/il
 [2]: https://github.com/shingarov/Pharo-ArchC
