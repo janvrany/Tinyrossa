@@ -17,6 +17,17 @@ language and then proving both programs have required properties.
 
 Tinyrossa is work in progress.
 
+## Publications
+
+ * Jan Vraný and Boris Shingarov: Tinyrossa: A Compiler Framework for Vertical, Verified Construction of Smalltalk VMs
+   https://dl.acm.org/doi/10.1145/3660829.3660838
+
+ * Boris Shingarov and Jan Vraný: Towards a Dynabook for verified VM construction
+   https://doi.org/10.1016/j.cola.2024.101275
+
+ * Boris Shingarov and Jan Vraný: Debugging a Smalltalk VM assisted by large automated reasoning
+   https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.Programming.2025.4
+
 ## Example
 
 ```
