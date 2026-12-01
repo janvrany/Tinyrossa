@@ -1,19 +1,21 @@
 # Tinyrossa
 
-*Tinyrossa* is pure-Smalltalk (very) experimental compiler backend
-based on [Testarossa Intermediate Language][1], [ArchC][2]
-and [MachineArithmetic][3].
+*Tinyrossa* is an experimental compiler backend based on [Testarossa
+ Intermediate Language][1], [ArchC][2] and [MachineArithmetic][3] implemented
+ as part of Smalltalk-25, [our scientific
+ programm](https://doi.org/10.1016/j.cola.2024.101275).
 
-## Beware...
+As for compilation per se, Tinyrossa is a traditional compiler. It takes a
+program in the Testarossa Intermediate Language (TRIL), runs several
+optimization passed (TRIL-to-TRIL transformations), generates native code for
+desired target (TRIL-to-native transformation) and allocates registers (using
+modified reverse linear scan algorithm).
 
-...that "nothing works!"
+As for the formal part, compilation step verification transforming both "before"
+and "after" TRIL programs into [MachineArithmetic's][3] "computational core"
+language and then proving both programs have required properties.
 
-At the moment, this is just an experiment, a result of couple afternoons
-of hacking to see what it might look like and to get initial feedback from the community.
-Pretty much every part is either incomplete or plain wrong and the API is not great
-either.
-
-However, it is - in my opinion - enough to demonstrate some of the core ideas.
+Tinyrossa is work in progress.
 
 ## Example
 
