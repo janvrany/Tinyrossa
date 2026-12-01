@@ -97,6 +97,11 @@ makefile that automatically downloads all the dependencies
     Smalltalk loadPackage: 'BaselineOfTinyrossa'.
     ```
 
+## License
+
+MIT. See [LICENSE](LICENSE)
+
+
 [1]: https://github.com/eclipse/omr/tree/master/doc/compiler/il
 [2]: https://github.com/shingarov/Pharo-ArchC
 [3]: https://jan.vrany.io/stx
