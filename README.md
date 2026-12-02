@@ -1,109 +1,86 @@
 # Tinyrossa
 
-*Tinyrossa* is pure-Smalltalk (very) experimental compiler backend
-based on [Testarossa Intermediate Language][1], [ArchC][2]
-and [MachineArithmetic][3].
+*Tinyrossa* is an experimental compiler backend based on the
+[Testarossa Intermediate Language][1],
+authoritative formal [ISA semantics][2]
+and the [MachineArithmetic proof engine][3] implemented as part of our
+[Smalltalk-25 scientific programm](https://doi.org/10.1016/j.cola.2024.101275).
 
-## Beware...
+As for compilation per se, Tinyrossa is a traditional compiler. It takes a
+program in the Testarossa Intermediate Language (TRIL), runs several
+optimization passes (TRIL-to-TRIL transformations), generates native code for
+desired target (TRIL-to-native transformation) and allocates registers (using
+modified reverse linear scan algorithm).
 
-...that "nothing works!"
+The novel element in Tinyrossa is therefore the formal verification part.
+The required equivalence properties are verified by transforming TRIL into
+[MachineArithmetic's][3] dependently-typed higher-order functional
+"computational core" language, as we explain in our
+[«Programming'24» paper](https://dl.acm.org/doi/pdf/10.1145/3660829.3660838).
 
-At the moment, this is just an experiment, a result of couple afternoons
-of hacking to see what it might look like and to get initial feedback from the community.
-Pretty much every part is either incomplete or plain wrong and the API is not great
-either.
+Tinyrossa is work in progress.
 
-However, it is - in my opinion - enough to demonstrate some of the core ideas.
+## Publications
+
+ * Jan Vraný and Boris Shingarov: Tinyrossa: A Compiler Framework for Vertical, Verified Construction of Smalltalk VMs
+   https://dl.acm.org/doi/10.1145/3660829.3660838
+
+ * Boris Shingarov and Jan Vraný: Towards a Dynabook for verified VM construction
+   https://doi.org/10.1016/j.cola.2024.101275
+
+ * Boris Shingarov and Jan Vraný: Debugging a Smalltalk VM assisted by large automated reasoning
+   https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.Programming.2025.4
 
 ## Example
 
 ```
 | compilation builder |
 
-"Create a compilation object:"
-compilation := TRCompilation new.
+"Create a compilation object targeting RISC-V 64."
+compilation := TRCompilation forConfig: TRCompilationConfig forRV64G.
 
-"Create IL builder and build IL representation of :"
+"Create IL builder and build IL representation of a function."
 builder := compilation builder.
 builder ireturn:
-       { builder iconst: 42 }.
-
-"Indicate we're done building the IL."
-compilation buildFinished.
-
-"To inspect the IL, evaluate and inspect:"
-compilation il.
+   { builder iadd:
+      { builder iconst: 31 .
+        builder iconst: 11 } }.
 
 "Run IL-level optimizer"
 compilation optimize.
 
-"Compile IL to machine code. This includes
-instruction selection, register allocation and
-branch relocation."
+"Compile IL to machine code. This includes instruction selection, register allocation and branch relocation."
 compilation compile.
 
-"Once compiled, the code buffer contains the actual
-machine code."
+"Once compiled, the code buffer contains the actual machine code."
 compilation codeBuffer.
+
+"To inspect function's IR or compiled machine code, evaluate:"
+compilation inspect.
 ```
 
-For more examples, see class `TRCompilationExamples`.
+For more examples, see class [TRCompilationExamples](src/Tinyrossa/TRCompilationExamples.class.st).
 
-## How to load
+## How to create a fresh development image
 
-### ...into Smalltalk/X
+Just clone the repository, `cd` into the Smalltalk-dialect-specific
+image directory of your choice (Pharo or [Smalltalk/X jv-branch][3]),
+type `make` to download the base Smalltalk, all dependencies and build
+the image. Then `make run` to run the dev environment:
 
-#### The easy way
+```
+git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
+cd Tinyrossa/pharo
+make
+make run
+```
 
-The easiest way to try out Tinyrossa is to use provided
-makefile that automatically downloads all the dependencies
-(including Smalltalk/X) and loads them into running environment:
+## License
 
-    git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
-    cd Tinyrossa
-    make -C stx run
+MIT. See [LICENSE](LICENSE)
 
-#### The hard(er) way
-
-**NOTE**: The following instructions assume you have a recent
-[Smalltalk/X jv-branch][3], i.e., a version newer than 2022-06-01.
-
- 1. Clone the repository into some directory (say `/where/you/cloned/it/Tinyrossa`)
-
-        git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git /where/you/cloned/it/Tinyrossa
-
- 2. Install / clone dependencies:
-
-    1. Load [MachineArithmetic][4]. Follow instructions in
-       [README.md](https://github.com/shingarov/MachineArithmetic/blob/pure-z3/README.md#into-smalltalkx)
-
-    2. Load [Pharo-ArchC][2]. Follow instructions in
-       [README.md](https://github.com/shingarov/Pharo-ArchC/blob/pure-z3/README.md#into-smalltalkx)
-
- 3. In Smalltalk/X, execute:
-
-    ```
-    "/ Tell Smalltalk/X where to look for Tinyrossa packages
-    Smalltalk packagePath add: '/where/you/cloned/it/Tinyrossa'.
-
-    "/ Load Tinyrossa
-    Smalltalk loadPackage: 'BaselineOfTinyrossa'.
-    ```
-
-### ...into Pharo
-
-#### The easy way
-
-The easiest way to try out Tinyrossa is to use provided
-makefile that automatically downloads all the dependencies
-(including Pharo) and builds an image with everything loaded:
-
-    git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
-    cd Tinyrossa/pharo
-    make
-    
 
 [1]: https://github.com/eclipse/omr/tree/master/doc/compiler/il
-[2]: https://github.com/shingarov/Pharo-ArchC
-[3]: https://swing.fit.cvut.cz/projects/stx-jv
+[2]: https://github.com/shingarov/ISA
+[3]: https://jan.vrany.io/stx
 [4]: https://github.com/shingarov/MachineArithmetic/
