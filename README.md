@@ -20,34 +20,30 @@ However, it is - in my opinion - enough to demonstrate some of the core ideas.
 ```
 | compilation builder |
 
-"Create a compilation object:"
-compilation := TRCompilation new.
+"Create a compilation object targeting RISC-V 64."
+compilation := TRCompilation forConfig: TRCompilationConfig forRV64G.
 
-"Create IL builder and build IL representation of :"
+"Create IL builder and build IL representation of a function."
 builder := compilation builder.
 builder ireturn:
-       { builder iconst: 42 }.
-
-"Indicate we're done building the IL."
-compilation buildFinished.
-
-"To inspect the IL, evaluate and inspect:"
-compilation il.
+   { builder iadd:
+      { builder iconst: 31 .
+        builder iconst: 11 } }.
 
 "Run IL-level optimizer"
 compilation optimize.
 
-"Compile IL to machine code. This includes
-instruction selection, register allocation and
-branch relocation."
+"Compile IL to machine code. This includes instruction selection, register allocation and branch relocation."
 compilation compile.
 
-"Once compiled, the code buffer contains the actual
-machine code."
+"Once compiled, the code buffer contains the actual machine code."
 compilation codeBuffer.
+
+"To inspect function's IR or compiled machine code, evaluate:"
+compilation inspect.
 ```
 
-For more examples, see class `TRCompilationExamples`.
+For more examples, see class [TRCompilationExamples](src/Tinyrossa/TRCompilationExamples.class.st).
 
 ## How to load
 
