@@ -58,57 +58,19 @@ compilation inspect.
 
 For more examples, see class [TRCompilationExamples](src/Tinyrossa/TRCompilationExamples.class.st).
 
-## How to load
+## How to create a fresh development image
 
-### ...into Pharo, the easy way
+Just clone the repository, `cd` into the Smalltalk-dialect-specific
+image directory of your choice (Pharo or [Smalltalk/X jv-branch][3]),
+type `make` to download the base Smalltalk, all dependencies and build
+the image. Then `make run` to run the dev environment:
 
-The easiest way to try out Tinyrossa is to use provided
-makefile that automatically downloads all the dependencies
-(including Pharo) and builds an image with everything loaded:
-
-    git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
-    cd Tinyrossa/pharo
-    make
-    make run
-
-### ...into Smalltalk/X
-
-#### The easy way
-
-The easiest way to try out Tinyrossa is to use provided
-makefile that automatically downloads all the dependencies
-(including Smalltalk/X) and loads them into running environment:
-
-    git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
-    cd Tinyrossa/stx
-    make run
-
-#### The hard(er) way
-
-**NOTE**: The following instructions assume you have a recent
-[Smalltalk/X jv-branch][3], i.e., a version newer than 2022-06-01.
-
- 1. Clone the repository into some directory (say `/where/you/cloned/it/Tinyrossa`)
-
-        git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git /where/you/cloned/it/Tinyrossa
-
- 2. Install / clone dependencies:
-
-    1. Load [MachineArithmetic][4]. Follow instructions in
-       [README.md](https://github.com/shingarov/MachineArithmetic/blob/pure-z3/README.md#into-smalltalkx)
-
-    2. Load [Pharo-ArchC][2]. Follow instructions in
-       [README.md](https://github.com/shingarov/Pharo-ArchC/blob/pure-z3/README.md#into-smalltalkx)
-
- 3. In Smalltalk/X, execute:
-
-    ```
-    "/ Tell Smalltalk/X where to look for Tinyrossa packages
-    Smalltalk packagePath add: '/where/you/cloned/it/Tinyrossa'.
-
-    "/ Load Tinyrossa
-    Smalltalk loadPackage: 'BaselineOfTinyrossa'.
-    ```
+```
+git clone --recurse-submodules https://github.com/janvrany/Tinyrossa.git
+cd Tinyrossa/pharo
+make
+make run
+```
 
 ## License
 
