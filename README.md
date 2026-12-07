@@ -3,7 +3,7 @@
 *Tinyrossa* is an experimental compiler backend based on the
 [Testarossa Intermediate Language][1],
 authoritative formal [ISA semantics][2]
-and the [MachineArithmetic proof engine][3] implemented as part of our
+and the [MachineArithmetic proof engine][4] implemented as part of our
 [Smalltalk-25 scientific programm](https://doi.org/10.1016/j.cola.2024.101275).
 
 As for compilation per se, Tinyrossa is a traditional compiler. It takes a
@@ -14,7 +14,7 @@ modified reverse linear scan algorithm).
 
 The novel element in Tinyrossa is therefore the formal verification part.
 The required equivalence properties are verified by transforming TRIL into
-[MachineArithmetic's][3] dependently-typed higher-order functional
+[MachineArithmetic's][4] dependently-typed higher-order functional
 "computational core" language, as we explain in our
 [«Programming'24» paper](https://dl.acm.org/doi/pdf/10.1145/3660829.3660838).
 
